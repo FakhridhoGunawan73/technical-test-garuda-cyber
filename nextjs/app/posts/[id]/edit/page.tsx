@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import EditPostForm from "../../../components/EditPostForm";
 import type { PostDetailResponse } from "../../../types/post";
+import Link from "next/link";
 
 export default function EditPostPage() {
   // Mengambil ID Post dari URL.
@@ -56,6 +57,9 @@ export default function EditPostPage() {
   return (
     <main className="min-h-screen bg-base-200 p-6">
       <div className="mx-auto max-w-2xl">
+        <Link href={`/posts/${postId}`} className="btn btn-ghost btn-sm mb-4">
+          ← Back to Detail
+        </Link>
         <h1 className="mb-6 text-3xl font-bold">Edit Post</h1>
 
         <EditPostForm post={post} />

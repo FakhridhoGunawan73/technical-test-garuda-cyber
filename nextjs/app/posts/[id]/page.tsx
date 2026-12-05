@@ -110,8 +110,12 @@ export default function PostDetailPage() {
   return (
     <main className="min-h-screen bg-base-200 p-6">
       <div className="mx-auto max-w-3xl">
+        <Link href="/posts" className="btn btn-ghost btn-sm mb-4">
+          ← Back to Posts
+        </Link>
+        <h1 className="mb-6 text-3xl font-bold">Post Detail</h1>
         <div className="rounded-box bg-base-100 p-8 shadow">
-          <h1 className="text-3xl font-bold">{post.title}</h1>
+          <h2 className="text-3xl font-bold">{post.title}</h2>
 
           <div className="mt-4 text-sm text-base-content/50">
             <p>Author: {post.user.name}</p>

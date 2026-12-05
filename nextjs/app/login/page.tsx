@@ -27,7 +27,7 @@ export default function LoginPage() {
       }
 
       // Mengarahkan pengguna ke Dashboard setelah Login berhasil.
-      router.push("/dashboard");
+      router.push("/posts");
     } catch (error) {
       if (error instanceof Error) {
         console.error(error.message);

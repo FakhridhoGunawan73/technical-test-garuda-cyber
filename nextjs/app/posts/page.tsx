@@ -64,12 +64,18 @@ export default function PostsPage() {
   return (
     <main className="min-h-screen bg-base-200 p-8">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-3xl font-bold">My Posts</h1>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h1 className="text-3xl font-bold">All Posts</h1>
 
-          <Link href="/posts/create" className="btn btn-primary">
-            + Create Post
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/dashboard" className="btn btn-outline">
+              Dashboard
+            </Link>
+
+            <Link href="/posts/create" className="btn btn-primary">
+              + Create Post
+            </Link>
+          </div>
         </div>
 
         {posts.length === 0 ? (
@@ -81,7 +87,7 @@ export default function PostsPage() {
             </p>
           </div>
         ) : (
-          <div className="grid gap-4">
+          <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
             {posts.map((post) => (
               <PostCard key={post.id} post={post} />
             ))}

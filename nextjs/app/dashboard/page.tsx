@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -30,14 +31,21 @@ export default function DashboardPage() {
   return (
     <main className="min-h-screen bg-base-200 p-6">
       <div className="mx-auto max-w-5xl">
+        {/* Navigasi utama aplikasi. */}
         <div className="navbar rounded-box bg-base-100 px-6 shadow-sm">
           <div className="flex-1">
             <h1 className="text-xl font-bold">My Dashboard</h1>
           </div>
 
-          <button onClick={handleLogout} className="btn btn-error btn-sm">
-            Logout
-          </button>
+          <div className="flex items-center gap-3">
+            <Link href="/posts" className="btn btn-primary btn-sm">
+              All Posts
+            </Link>
+
+            <button onClick={handleLogout} className="btn btn-error btn-sm">
+              Logout
+            </button>
+          </div>
         </div>
 
         <section className="mt-8 rounded-box bg-base-100 p-8 shadow-sm">

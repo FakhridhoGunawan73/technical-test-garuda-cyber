@@ -5,7 +5,8 @@ export async function proxy(request: NextRequest) {
 
   // Menentukan jenis halaman yang sedang diakses.
   const isGuestRoute = pathname === "/login" || pathname === "/register";
-  const isProtectedRoute = pathname.startsWith("/dashboard");
+  const isProtectedRoute =
+    pathname.startsWith("/dashboard") || pathname.startsWith("/posts");
 
   // Mengambil token autentikasi dari HttpOnly Cookie.
   const token = request.cookies.get("auth_token")?.value;
@@ -33,7 +34,7 @@ export async function proxy(request: NextRequest) {
     // Jika token valid, arahkan pengguna dari Login/Register ke Dashboard.
     if (response.ok) {
       if (isGuestRoute) {
-        return NextResponse.redirect(new URL("/dashboard", request.url));
+        return NextResponse.redirect(new URL("/posts", request.url));
       }
 
       return NextResponse.next();
@@ -56,5 +57,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login", "/register"],
+  matcher: ["/dashboard/:path*", "/posts/:path*", "/login", "/register"],
 };
