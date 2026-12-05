@@ -13,6 +13,7 @@ export type Post = {
   content: string;
   created_at: string;
   updated_at: string;
+  user: User;
 };
 
 // Mendefinisikan struktur respons pagination dari Laravel.
@@ -24,6 +25,8 @@ export type PostResponse = {
     last_page: number;
     per_page: number;
     total: number;
+    next_page_url: string | null;
+    prev_page_url: string | null;
   };
 };
 

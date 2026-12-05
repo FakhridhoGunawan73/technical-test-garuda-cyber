@@ -1,35 +1,57 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Post, PostResponse } from "../types/post";
 import PostCard from "../components/PostCard";
+import Link from "next/link";
 
 export default function PostsPage() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [lastPage, setLastPage] = useState(1);
+
+  // Mengambil daftar Post berdasarkan nomor halaman.
+  const getPosts = useCallback(async (page: number) => {
+    setIsLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch(`/api/posts?page=${page}`);
+      const result: PostResponse = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Gagal mengambil data Post.");
+      }
+
+      setPosts(result.data.data);
+      setCurrentPage(result.data.current_page);
+      setLastPage(result.data.last_page);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Terjadi kesalahan.");
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    async function getPosts() {
-      try {
-        const response = await fetch("/api/posts");
+    getPosts(1);
+  }, [getPosts]);
 
-        const result: PostResponse = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.message || "Gagal mengambil data Post.");
-        }
-
-        setPosts(result.data.data);
-      } catch (error) {
-        setError(error instanceof Error ? error.message : "Terjadi kesalahan.");
-      } finally {
-        setIsLoading(false);
-      }
+  // Berpindah ke halaman sebelumnya.
+  function handlePreviousPage() {
+    if (currentPage > 1) {
+      getPosts(currentPage - 1);
     }
+  }
 
-    getPosts();
-  }, []);
+  // Berpindah ke halaman berikutnya.
+  function handleNextPage() {
+    if (currentPage < lastPage) {
+      getPosts(currentPage + 1);
+    }
+  }
 
   if (isLoading) {
     return <p className="p-8">Loading posts...</p>;
@@ -42,7 +64,13 @@ export default function PostsPage() {
   return (
     <main className="min-h-screen bg-base-200 p-8">
       <div className="mx-auto max-w-5xl">
-        <h1 className="mb-6 text-3xl font-bold">My Posts</h1>
+        <div className="mb-6 flex items-center justify-between">
+          <h1 className="text-3xl font-bold">My Posts</h1>
+
+          <Link href="/posts/create" className="btn btn-primary">
+            + Create Post
+          </Link>
+        </div>
 
         {posts.length === 0 ? (
           <div className="rounded-box bg-base-100 p-8 text-center shadow">
@@ -59,6 +87,28 @@ export default function PostsPage() {
             ))}
           </div>
         )}
+        {/* Navigasi untuk berpindah halaman Post. */}
+        <div className="mt-8 flex items-center justify-center gap-4">
+          <button
+            className="btn btn-outline w-24"
+            onClick={handlePreviousPage}
+            disabled={currentPage === 1 || isLoading}
+          >
+            Previous
+          </button>
+
+          <span className="text-sm font-medium">
+            Page {currentPage} of {lastPage}
+          </span>
+
+          <button
+            className="btn btn-outline w-24"
+            onClick={handleNextPage}
+            disabled={currentPage === lastPage || isLoading}
+          >
+            Next
+          </button>
+        </div>
       </div>
     </main>
   );

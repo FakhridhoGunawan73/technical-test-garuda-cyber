@@ -18,7 +18,7 @@ export default function PostCard({ post }: PostCardProps) {
       <p className="mt-3 text-base-content/70">{post.content}</p>
 
       <div className="mt-4 text-sm text-base-content/50">
-        Author ID: {post.user_id}
+        Author: {post.user.name}
       </div>
 
       <Link href={`/posts/${post.id}`} className="btn btn-outline btn-sm mt-4">
