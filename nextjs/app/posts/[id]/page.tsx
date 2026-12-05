@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import type { PostDetailResponse } from "../../types/post";
+import type { PostDetailResponse, User } from "../../types/post";
 import Link from "next/link";
 
 export default function PostDetailPage() {
@@ -17,6 +17,8 @@ export default function PostDetailPage() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const isOwner = currentUser?.id === post?.user_id;
 
   // Mengambil detail Post dari Next.js API Route.
   useEffect(() => {
@@ -36,8 +38,25 @@ export default function PostDetailPage() {
         setIsLoading(false);
       }
     }
+    // Mengambil informasi pengguna yang sedang login.
+    async function getCurrentUser() {
+      try {
+        const response = await fetch("/api/auth/me");
+
+        if (!response.ok) {
+          throw new Error("Gagal mengambil data pengguna.");
+        }
+
+        const result: User = await response.json();
+
+        setCurrentUser(result);
+      } catch (error) {
+        console.error(error);
+      }
+    }
 
     getPost();
+    getCurrentUser();
   }, [postId]);
 
   // Menghapus Post setelah pengguna memberikan konfirmasi.
@@ -112,18 +131,20 @@ export default function PostDetailPage() {
             <p className="mt-4 font-medium text-success">{success}</p>
           )}
 
-          <div className="mt-6 flex gap-3">
-            <Link href={`/posts/${post.id}/edit`} className="btn btn-primary">
-              Edit Post
-            </Link>
-            <button
-              onClick={handleDelete}
-              disabled={isDeleting}
-              className="btn btn-error"
-            >
-              {isDeleting ? "Menghapus..." : "Delete Post"}
-            </button>
-          </div>
+          {isOwner && (
+            <div className="mt-6 flex gap-3">
+              <Link href={`/posts/${post.id}/edit`} className="btn btn-primary">
+                Edit Post
+              </Link>
+              <button
+                onClick={handleDelete}
+                disabled={isDeleting}
+                className="btn btn-error"
+              >
+                {isDeleting ? "Menghapus..." : "Delete Post"}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </main>
