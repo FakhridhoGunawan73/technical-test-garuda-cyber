@@ -1,0 +1,20 @@
+import PostForm from "../../components/PostForm";
+
+export default function CreatePostPage() {
+  // Menampilkan halaman untuk membuat Post baru.
+  return (
+    <main className="min-h-screen bg-base-200 p-6">
+      <div className="mx-auto max-w-2xl">
+        <div className="mb-6">
+          <h1 className="text-3xl font-bold">Create Post</h1>
+          <p className="mt-2 text-base-content/60">
+            Buat Post baru dengan mengisi judul dan konten.
+          </p>
+        </div>
+
+        {/* Menampilkan form pembuatan Post. */}
+        <PostForm />
+      </div>
+    </main>
+  );
+}
