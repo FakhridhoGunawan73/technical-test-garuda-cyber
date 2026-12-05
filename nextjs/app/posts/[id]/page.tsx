@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import type { PostDetailResponse } from "../../types/post";
+import Link from "next/link";
 
 export default function PostDetailPage() {
   // Mengambil ID Post dari URL.
@@ -112,6 +113,9 @@ export default function PostDetailPage() {
           )}
 
           <div className="mt-6 flex gap-3">
+            <Link href={`/posts/${post.id}/edit`} className="btn btn-primary">
+              Edit Post
+            </Link>
             <button
               onClick={handleDelete}
               disabled={isDeleting}
