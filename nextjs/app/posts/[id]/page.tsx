@@ -1,28 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import type { PostDetailResponse } from "../../types/post";
 
 export default function PostDetailPage() {
   // Mengambil ID Post dari URL.
   const params = useParams<{ id: string }>();
   const postId = params.id;
+  const router = useRouter();
 
   // Menyimpan data Post dan kondisi halaman.
   const [post, setPost] = useState<PostDetailResponse["data"] | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   // Mengambil detail Post dari Next.js API Route.
   useEffect(() => {
     async function getPost() {
       try {
         const response = await fetch(`/api/posts/${postId}`);
-
         const result: PostDetailResponse = await response.json();
 
-        // Menangani respons gagal dari API.
         if (!response.ok) {
           throw new Error(result.message || "Gagal mengambil detail Post.");
         }
@@ -38,17 +39,50 @@ export default function PostDetailPage() {
     getPost();
   }, [postId]);
 
+  // Menghapus Post setelah pengguna memberikan konfirmasi.
+  async function handleDelete() {
+    const confirmed = window.confirm(
+      "Apakah kamu yakin ingin menghapus Post ini?",
+    );
+
+    if (!confirmed) return;
+
+    setIsDeleting(true);
+    setError("");
+
+    try {
+      const response = await fetch(`/api/posts/${postId}`, {
+        method: "DELETE",
+      });
+
+      // Memeriksa apakah penghapusan berhasil.
+      if (!response.ok) {
+        const result = await response.json();
+        throw new Error(result.message || "Gagal menghapus Post.");
+      }
+
+      // Menampilkan pesan keberhasilan.
+      setSuccess("Post berhasil dihapus!");
+
+      // Mengarahkan pengguna ke daftar Post setelah 1,5 detik.
+      setTimeout(() => {
+        router.push("/posts");
+      }, 1500);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Terjadi kesalahan.");
+      setIsDeleting(false);
+    }
+  }
+
   // Menampilkan loading selama data Post diambil.
   if (isLoading) {
     return <p className="p-8">Loading Post...</p>;
   }
 
-  // Menampilkan pesan error jika Post gagal ditemukan.
-  if (error) {
+  if (error && !post) {
     return <p className="p-8 text-error">{error}</p>;
   }
 
-  // Menampilkan detail Post setelah data berhasil diambil.
   if (!post) {
     return <p className="p-8">Post tidak ditemukan.</p>;
   }
@@ -70,6 +104,22 @@ export default function PostDetailPage() {
           <div className="divider" />
 
           <p className="whitespace-pre-wrap leading-relaxed">{post.content}</p>
+
+          {error && <p className="mt-4 text-error">{error}</p>}
+
+          {success && (
+            <p className="mt-4 font-medium text-success">{success}</p>
+          )}
+
+          <div className="mt-6 flex gap-3">
+            <button
+              onClick={handleDelete}
+              disabled={isDeleting}
+              className="btn btn-error"
+            >
+              {isDeleting ? "Menghapus..." : "Delete Post"}
+            </button>
+          </div>
         </div>
       </div>
     </main>
