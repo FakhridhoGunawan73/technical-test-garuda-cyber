@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
   } catch {
     // Menangani kesalahan ketika proses pembuatan Post gagal.
     return NextResponse.json(
-      { message: "Terjadi kesalahan pada server." },
+      { message: "A server error occurred." },
       { status: 500 },
     );
   }

@@ -40,6 +40,7 @@ The application allows users to register, sign in, and manage posts through a RE
 | Authentication        | Laravel Sanctum         |
 | Styling               | Tailwind CSS, DaisyUI   |
 | API Communication     | Fetch API               |
+| Containerization      | Docker, Docker Compose  |
 | Version Control       | Git                     |
 
 ## Project Structure
@@ -50,6 +51,8 @@ technical-test-garuda-cyber/
 │   ├── app/
 │   ├── database/
 │   ├── routes/
+│   ├── Dockerfile
+│   ├── .dockerignore
 │   ├── .env.example
 │   └── ...
 │
@@ -60,6 +63,7 @@ technical-test-garuda-cyber/
 │   ├── .env.example
 │   └── ...
 │
+├── docker-compose.yml
 └── README.md
 ```
 
@@ -73,6 +77,11 @@ Make sure you have installed:
 - npm
 - PostgreSQL
 - Git
+
+For Docker setup, you also need:
+
+- Docker Desktop
+- Docker Compose
 
 ## Installation and Setup
 
@@ -175,6 +184,72 @@ The frontend application will be available at:
 
 `http://localhost:3000`
 
+## Docker Setup
+
+The Laravel backend can also be run using Docker Compose.
+
+This setup uses the existing PostgreSQL database running on the host machine. PostgreSQL is not started as a Docker container.
+
+### 1. Configure Docker Environment
+
+Create a file named `.env.docker` inside the `laravel` directory.
+
+Add the following configuration:
+
+```env
+APP_ENV=local
+APP_KEY=your_laravel_application_key
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=pgsql
+DB_HOST=host.docker.internal
+DB_PORT=5432
+DB_DATABASE=garuda_cyber_db
+DB_USERNAME=postgres
+DB_PASSWORD=your_postgresql_password
+
+SESSION_DRIVER=file
+```
+
+Replace the placeholder values with your local Laravel application key and PostgreSQL credentials.
+
+Make sure PostgreSQL is running and the `garuda_cyber_db` database already exists.
+
+### 2. Build and Start the Container
+
+Run the following command from the project root directory:
+
+```bash
+docker compose up -d --build
+```
+
+### 3. Check Container Status
+
+```bash
+docker compose ps
+```
+
+### 4. Run Database Migrations
+
+```bash
+docker compose exec laravel php artisan migrate
+```
+
+### 5. Access the Backend API
+
+The Laravel backend will be available at:
+
+`http://localhost:8000`
+
+### 6. Stop the Container
+
+```bash
+docker compose down
+```
+
+**Note:** The `.env.docker` file contains sensitive configuration and must not be committed to version control.
+
 ## API Endpoints
 
 The backend provides the following REST API endpoints.
@@ -234,12 +309,19 @@ All post endpoints require authentication. Users can only update or delete their
 - Each post belongs to a user through a foreign key relationship.
 - Server-side pagination is implemented using Laravel pagination with 10 posts per page.
 
+### Docker
+
+- Docker is used to containerize the Laravel backend.
+- Docker Compose manages the Laravel container.
+- The Laravel container connects to PostgreSQL running on the host machine through `host.docker.internal`.
+- Environment variables are provided through a separate `.env.docker` file.
+
 ## Notes
 
 - Make sure PostgreSQL is running before starting the Laravel application.
 - The Laravel backend must be running before using the Next.js frontend.
 - Update the environment variables according to your local setup.
-- Never commit `.env` or `.env.local` files containing local configuration or sensitive information.
+- Never commit `.env`, `.env.local`, or `.env.docker` files containing sensitive information.
 
 ## Author
 

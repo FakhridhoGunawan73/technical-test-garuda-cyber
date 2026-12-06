@@ -1,0 +1,15 @@
+services:
+  laravel:
+    build:
+      context: ./laravel
+      dockerfile: Dockerfile
+
+    container_name: garuda-laravel
+
+    restart: unless-stopped
+
+    ports:
+      - "8000:80"
+
+    env_file:
+      - ./laravel/.env.docker
