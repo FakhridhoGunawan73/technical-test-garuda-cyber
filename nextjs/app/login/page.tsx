@@ -23,7 +23,7 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Login gagal.");
+        throw new Error(data.message || "Login failed.");
       }
 
       // Mengarahkan pengguna ke Dashboard setelah Login berhasil.
@@ -32,7 +32,7 @@ export default function LoginPage() {
       if (error instanceof Error) {
         console.error(error.message);
       } else {
-        console.error("Terjadi kesalahan. Silakan coba lagi.");
+        console.error("An error occurred. Please try again.");
       }
     }
   }

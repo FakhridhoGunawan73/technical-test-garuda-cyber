@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
   } catch {
     // Menghapus cookie lokal jika terjadi kesalahan saat menghubungi Laravel.
     const nextResponse = NextResponse.json(
-      { message: "Terjadi kesalahan saat logout." },
+      { message: "An error occurred while logging out." },
       { status: 500 },
     );
 

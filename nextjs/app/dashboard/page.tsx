@@ -23,7 +23,7 @@ export default function DashboardPage() {
       if (error instanceof Error) {
         console.error(error.message);
       } else {
-        console.error("Terjadi kesalahan saat Logout.");
+        console.error("An error occurred during logout.");
       }
     }
   }

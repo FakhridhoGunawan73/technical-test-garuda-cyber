@@ -22,14 +22,14 @@ export default function PostsPage() {
       const result: PostResponse = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Gagal mengambil data Post.");
+        throw new Error(result.message || "Failed to retrieve post data.");
       }
 
       setPosts(result.data.data);
       setCurrentPage(result.data.current_page);
       setLastPage(result.data.last_page);
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Terjadi kesalahan.");
+      setError(error instanceof Error ? error.message : "There is an error.");
     } finally {
       setIsLoading(false);
     }
@@ -80,11 +80,9 @@ export default function PostsPage() {
 
         {posts.length === 0 ? (
           <div className="rounded-box bg-base-100 p-8 text-center shadow">
-            <p className="text-lg font-medium">Belum ada Post.</p>
+            <p className="text-lg font-medium">No posts yet.</p>
 
-            <p className="mt-2 text-base-content/60">
-              Silakan buat Post pertama kamu.
-            </p>
+            <p className="mt-2 text-base-content/60">Create your first post.</p>
           </div>
         ) : (
           <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-4">

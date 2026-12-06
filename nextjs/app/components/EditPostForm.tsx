@@ -45,14 +45,14 @@ export default function EditPostForm({ post }: EditPostFormProps) {
 
       // Menangani respons gagal dari API.
       if (!response.ok) {
-        throw new Error(result.message || "Gagal memperbarui Post.");
+        throw new Error(result.message || "Failed to update post.");
       }
 
       // Mengarahkan pengguna ke halaman detail setelah berhasil.
       router.push(`/posts/${post.id}`);
     } catch (error) {
       // Menampilkan pesan error jika proses update gagal.
-      setError(error instanceof Error ? error.message : "Terjadi kesalahan.");
+      setError(error instanceof Error ? error.message : "There is an error.");
     } finally {
       // Menghentikan loading setelah proses selesai.
       setIsLoading(false);
@@ -67,12 +67,12 @@ export default function EditPostForm({ post }: EditPostFormProps) {
     >
       {/* Input untuk mengubah judul Post. */}
       <div className="mb-4">
-        <label className="mb-2 block font-medium">Judul Post</label>
+        <label className="mb-2 block font-medium">Post Title</label>
         <input
           type="text"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          placeholder="Masukkan judul Post"
+          placeholder="Enter post title"
           className="input input-bordered w-full"
           required
         />
@@ -80,11 +80,11 @@ export default function EditPostForm({ post }: EditPostFormProps) {
 
       {/* Textarea untuk mengubah konten Post. */}
       <div className="mb-4">
-        <label className="mb-2 block font-medium">Konten Post</label>
+        <label className="mb-2 block font-medium">Post Content</label>
         <textarea
           value={content}
           onChange={(event) => setContent(event.target.value)}
-          placeholder="Masukkan konten Post"
+          placeholder="Enter post content"
           className="textarea textarea-bordered w-full"
           rows={5}
           required
@@ -100,7 +100,7 @@ export default function EditPostForm({ post }: EditPostFormProps) {
         className="btn btn-primary w-full"
         disabled={isLoading}
       >
-        {isLoading ? "Menyimpan..." : "Simpan Perubahan"}
+        {isLoading ? "Saving..." : "Save Changes"}
       </button>
     </form>
   );

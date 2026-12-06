@@ -36,13 +36,13 @@ export default function PostForm() {
 
       // Menangani respons gagal dari API.
       if (!response.ok) {
-        throw new Error(result.message || "Gagal membuat Post.");
+        throw new Error(result.message || "Failed to create post.");
       }
 
       router.push("/posts");
     } catch (error) {
       // Menampilkan pesan error jika proses pembuatan Post gagal.
-      setError(error instanceof Error ? error.message : "Terjadi kesalahan.");
+      setError(error instanceof Error ? error.message : "There is an error.");
     } finally {
       // Menghentikan loading setelah proses selesai.
       setIsLoading(false);
@@ -54,25 +54,25 @@ export default function PostForm() {
       className="rounded-box bg-base-100 p-6 shadow"
     >
       <div className="mb-4">
-        <label className="mb-2 block font-medium">Judul Post</label>
+        <label className="mb-2 block font-medium">Post Title</label>
 
         <input
           type="text"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          placeholder="Masukkan judul Post"
+          placeholder="Enter post title"
           className="input input-bordered w-full"
           required
         />
       </div>
 
       <div className="mb-4">
-        <label className="mb-2 block font-medium">Konten Post</label>
+        <label className="mb-2 block font-medium">Post Content</label>
 
         <textarea
           value={content}
           onChange={(event) => setContent(event.target.value)}
-          placeholder="Masukkan konten Post"
+          placeholder="Enter post content"
           className="textarea textarea-bordered w-full"
           rows={5}
           required
@@ -84,7 +84,7 @@ export default function PostForm() {
         className="btn btn-primary w-full"
         disabled={isLoading}
       >
-        {isLoading ? "Menyimpan..." : "Buat Post"}
+        {isLoading ? "Saving..." : "Create Post"}
       </button>
     </form>
   );

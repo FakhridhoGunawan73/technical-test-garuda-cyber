@@ -25,12 +25,12 @@ export default function EditPostPage() {
 
         // Menangani respons gagal dari API.
         if (!response.ok) {
-          throw new Error(result.message || "Gagal mengambil data Post.");
+          throw new Error(result.message || "Failed to retrieve post data.");
         }
 
         setPost(result.data);
       } catch (error) {
-        setError(error instanceof Error ? error.message : "Terjadi kesalahan.");
+        setError(error instanceof Error ? error.message : "There is an error.");
       } finally {
         setIsLoading(false);
       }
@@ -50,7 +50,7 @@ export default function EditPostPage() {
   }
 
   if (!post) {
-    return <p className="p-8">Post tidak ditemukan.</p>;
+    return <p className="p-8">Post not found.</p>;
   }
 
   // Menampilkan form Edit setelah data Post berhasil diambil.

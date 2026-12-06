@@ -38,7 +38,7 @@ export default function RegisterPage() {
       if (error instanceof Error) {
         setError(error.message);
       } else {
-        setError("Terjadi kesalahan. Silakan coba lagi.");
+        setError("An error occurred. Please try again..");
       }
     }
   }

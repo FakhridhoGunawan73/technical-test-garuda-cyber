@@ -28,12 +28,12 @@ export default function PostDetailPage() {
         const result: PostDetailResponse = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.message || "Gagal mengambil detail Post.");
+          throw new Error(result.message || "Failed to retrieve post details.");
         }
 
         setPost(result.data);
       } catch (error) {
-        setError(error instanceof Error ? error.message : "Terjadi kesalahan.");
+        setError(error instanceof Error ? error.message : "There is an error.");
       } finally {
         setIsLoading(false);
       }
@@ -44,7 +44,7 @@ export default function PostDetailPage() {
         const response = await fetch("/api/auth/me");
 
         if (!response.ok) {
-          throw new Error("Gagal mengambil data pengguna.");
+          throw new Error("Failed to retrieve user data.");
         }
 
         const result: User = await response.json();
@@ -62,7 +62,7 @@ export default function PostDetailPage() {
   // Menghapus Post setelah pengguna memberikan konfirmasi.
   async function handleDelete() {
     const confirmed = window.confirm(
-      "Apakah kamu yakin ingin menghapus Post ini?",
+      "Are you sure you want to delete this post?",
     );
 
     if (!confirmed) return;
@@ -78,7 +78,7 @@ export default function PostDetailPage() {
       // Memeriksa apakah penghapusan berhasil.
       if (!response.ok) {
         const result = await response.json();
-        throw new Error(result.message || "Gagal menghapus Post.");
+        throw new Error(result.message || "Failed to delete post.");
       }
 
       // Menampilkan pesan keberhasilan.
@@ -89,7 +89,7 @@ export default function PostDetailPage() {
         router.push("/posts");
       }, 1500);
     } catch (error) {
-      setError(error instanceof Error ? error.message : "Terjadi kesalahan.");
+      setError(error instanceof Error ? error.message : "There is an error.");
       setIsDeleting(false);
     }
   }
@@ -104,7 +104,7 @@ export default function PostDetailPage() {
   }
 
   if (!post) {
-    return <p className="p-8">Post tidak ditemukan.</p>;
+    return <p className="p-8">Post not found.</p>;
   }
 
   return (
@@ -120,7 +120,7 @@ export default function PostDetailPage() {
           <div className="mt-4 text-sm text-base-content/50">
             <p>Author: {post.user.name}</p>
             <p>
-              Dibuat pada:{" "}
+              Created at:{" "}
               {new Date(post.created_at).toLocaleDateString("id-ID")}
             </p>
           </div>
@@ -145,7 +145,7 @@ export default function PostDetailPage() {
                 disabled={isDeleting}
                 className="btn btn-error"
               >
-                {isDeleting ? "Menghapus..." : "Delete Post"}
+                {isDeleting ? "Deleting..." : "Delete Post"}
               </button>
             </div>
           )}

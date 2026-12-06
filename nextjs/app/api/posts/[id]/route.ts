@@ -39,7 +39,7 @@ export async function GET(
   } catch {
     // Menangani kesalahan ketika mengambil detail Post.
     return NextResponse.json(
-      { message: "Terjadi kesalahan pada server." },
+      { message: "A server error occurred." },
       { status: 500 },
     );
   }
@@ -88,7 +88,7 @@ export async function PUT(
   } catch {
     // Menangani kesalahan ketika proses update Post gagal.
     return NextResponse.json(
-      { message: "Terjadi kesalahan pada server." },
+      { message: "A server error occurred." },
       { status: 500 },
     );
   }
@@ -132,7 +132,7 @@ export async function DELETE(
   } catch {
     // Menangani kesalahan ketika proses penghapusan gagal.
     return NextResponse.json(
-      { message: "Terjadi kesalahan pada server." },
+      { message: "A server error occurred." },
       { status: 500 },
     );
   }
